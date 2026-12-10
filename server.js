@@ -146,6 +146,16 @@ app.post('/admin/launch', authenticateToken, requireAdmin, (req, res) => {
   res.json({ message: 'Game launched. Assignments created.' });
 });
 
+// POST /admin/reset
+app.post('/admin/reset', authenticateToken, requireAdmin, (req, res) => {
+  const tx = db.transaction(() => {
+    db.prepare(`DELETE FROM assignments`).run();
+    db.prepare(`UPDATE games SET launched = 0, launched_at = NULL WHERE id = 1`).run();
+  });
+  tx();
+  res.json({ message: 'Game reset. You can launch again.' });
+});
+
 // GET /my-child
 app.get('/my-child', authenticateToken, (req, res) => {
   const game = db.prepare('SELECT launched FROM games WHERE id = 1').get();

@@ -33,6 +33,24 @@ async function loadAdmin() {
 
     launchBtn.disabled = usersData.users.length < 2;
 
+    document.getElementById('reset-btn').addEventListener('click', async () => {
+      if (!confirm('Are you sure you want to reset the game? All assignments will be cleared.')) return;
+
+      const res = await fetch(`${API_BASE}/admin/reset`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        alert(data.error || 'Reset failed.');
+        return;
+      }
+
+      alert(data.message);
+      location.reload();
+    });
+
     if (status.launched) {
       preLaunch.style.display = 'none';
       postLaunch.style.display = 'block';
