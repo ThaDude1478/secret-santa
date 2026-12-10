@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin - Secret Santa</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <img src="assets/obamabinladen.png" alt="Logo" class="logo" />
+    <h1 class="site-title">
+      <span class="c-green">S</span><span class="c-red">e</span><span class="c-green">c</span><span class="c-red">r</span><span class="c-green">e</span><span class="c-red">t</span><span class="c-green">&nbsp;</span><span class="c-red">S</span><span class="c-green">a</span><span class="c-red">n</span><span class="c-green">t</span><span class="c-red">a</span>
+    </h1>
+  </header>
+
+  <div class="card">
+    <p class="status-text" id="status-text"></p>
+
+    <div id="user-count"></div>
+
+    <div id="pre-launch" style="margin-top: 1rem;">
+      <button id="launch-btn" disabled>Launch Game</button>
+      <p id="launch-hint" style="margin-top: 0.5rem; font-size: 0.9rem; color: #64748b;">
+        Need at least 2 players to launch.
+      </p>
+
+      <h3 style="margin-top: 1.5rem; font-size: 1rem; color: var(--christmas-dark);">Players</h3>
+      <ul id="user-list" class="user-list"></ul>
+    </div>
+
+    <div id="post-launch" style="display: none; margin-top: 1rem;">
+      <div class="banner">Game already launched.</div>
+    </div>
+
+    <p style="text-align: center; margin-top: 1rem;">
+      <a href="dashboard.html">Go to Dashboard</a>
+    </p>
+  </div>
+
+  <script src="js/admin.js"></script>
+  <div class="fixed-cat"></div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard - Secret Santa</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <img src="assets/obamabinladen.png" alt="Logo" class="logo" />
+    <h1 class="site-title">
+      <span class="c-green">S</span><span class="c-red">e</span><span class="c-green">c</span><span class="c-red">r</span><span class="c-green">e</span><span class="c-red">t</span><span class="c-green">&nbsp;</span><span class="c-red">S</span><span class="c-green">a</span><span class="c-red">n</span><span class="c-green">t</span><span class="c-red">a</span>
+    </h1>
+  </header>
+
+  <div class="card">
+    <p class="status-text" id="status-text"></p>
+
+    <div id="waiting" style="text-align: center;">
+      <p style="font-size: 1.1rem;">WAITING FOR THE ADMIN TO LAUNCH THE GAME&hellip;</p>
+    </div>
+
+    <div id="result" style="display: none;">
+      <p style="margin-bottom: 0.75rem; color: #64748b; font-weight: 700; text-align: center;">YOUR CHILD IS:</p>
+      <div class="result-name" id="child-name"></div>
+      <p style="text-align: center; margin-top: 1rem; font-size: 0.9rem; color: #64748b;">
+        KEEP THIS A SECRET! DO NOT SHARE WITH ANYONE.
+      </p>
+    </div>
+
+    <p style="text-align: center; margin-top: 1rem;">
+      <a href="login.html">LOG OUT</a>
+    </p>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+  <div class="fixed-santa santa-sc1"></div>
+  <div class="fixed-cat"></div>
+</body>
+</html>
